@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍁 Les Fondateurs - Forge of Empires</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@300;400;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #d4a017;
+            --gold-light: #f0c040;
+            --red: #8b1a1a;
+            --dark-bg: #1a0f0a;
+            --card-bg: rgba(40, 25, 15, 0.97);
+            --text-color: #e8dcc8;
+            --nav-bg: rgba(20, 10, 5, 0.97);
+            --border: rgba(212, 160, 23, 0.3);
+            --accent: #c0392b;
+        }
+        body.light-mode {
+            --dark-bg: #f5ede0;
+            --card-bg: rgba(255, 248, 235, 0.97);
+            --text-color: #2c1a08;
+            --nav-bg: rgba(240, 225, 195, 0.97);
+            --border: rgba(150, 100, 10, 0.3);
+        }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Raleway', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            margin: 0;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+        html { scroll-behavior: smooth; }
+
+        /* ── HEADER ── */
+        header {
+            background: linear-gradient(rgba(20,5,0,0.8), rgba(20,5,0,0.6)),
+                        url('https://images.unsplash.com/photo-1566438480900-0609be27a4be?auto=format&fit=crop&q=80&w=1400');
+            background-size: cover;
+            background-position: center top;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            border-bottom: 2px solid var(--gold);
+            position: relative;
+        }
+        .header-content { z-index: 1; padding: 0 20px; }
+        .maple-leaf { font-size: 2.5rem; display: block; margin-bottom: 8px; animation: pulse 3s ease-in-out infinite; }
+        @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+        h1 {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            margin: 0;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            text-shadow: 0 0 30px rgba(212, 160, 23, 0.7), 0 2px 10px rgba(0,0,0,0.9);
+        }
+        .subtitle {
+            font-size: 1.05rem;
+            color: var(--gold-light);
+            letter-spacing: 3px;
+            margin-top: 12px;
+            font-style: italic;
+        }
+
+        /* ── STATS BAR ── */
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(12px);
+            padding: 18px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+        .stat-item { text-align: center; }
+        .stat-value {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            color: var(--gold-light);
+            font-weight: 700;
+            display: block;
+        }
+        .stat-label { font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; opacity: 0.65; }
+
+        /* ── NAV ── */
+        nav {
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(10px);
+            padding: 1.1rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin: 0 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            position: relative;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0; right: 0;
+            height: 2px;
+            background: var(--gold-light);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        nav a:hover { color: var(--gold-light); }
+        nav a:hover::after { transform: scaleX(1); }
+
+        /* ── LAYOUT ── */
+        .container { max-width: 1050px; margin: 0 auto; padding: 30px 20px; }
+
+        .card-foe {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 6px;
+            border-left: 4px solid var(--gold);
+            margin-bottom: 50px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            transition: box-shadow 0.3s;
+        }
+        .card-foe:hover { box-shadow: 0 16px 50px rgba(0,0,0,0.6); }
+
+        .section-title-foe {
+            font-family: 'Cinzel', serif;
+            color: var(--gold-light);
+            font-size: 1.7rem;
+            margin-top: 0;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: rgba(212,160,23,0.06);
+            padding: 22px 25px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            margin: 16px 0;
+        }
+        .highlight-box ul { list-style: none; padding: 0; margin: 0; }
+        .highlight-box li { padding: 6px 0; }
+
+        /* ── BADGE #1 ── */
+        .rank-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            color: #1a0f0a;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 6px 18px;
+            border-radius: 30px;
+            letter-spacing: 2px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        /* ── SEARCH ── */
+        .search-wrapper { margin-bottom: 16px; position: relative; }
+        #memberSearch {
+            width: 100%;
+            padding: 12px 16px 12px 42px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: rgba(212,160,23,0.06);
+            color: var(--text-color);
+            font-size: 0.9rem;
+            font-family: 'Raleway', sans-serif;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        #memberSearch:focus { border-color: var(--gold-light); }
+        .search-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); opacity: 0.5; }
+        #memberCount { font-size: 0.8rem; opacity: 0.6; margin-bottom: 14px; }
+
+        /* ── MEMBERS GRID ── */
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            gap: 10px;
+        }
+        .member-name {
+            background: rgba(212,160,23,0.06);
+            border-radius: 5px;
+            font-size: 0.82rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+        }
+        .member-name a {
+            display: block;
+            padding: 11px 8px;
+            color: inherit;
+            text-decoration: none;
+        }
+        .member-name:hover {
+            border-color: var(--gold-light);
+            background: rgba(212,160,23,0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(212,160,23,0.2);
+        }
+        .member-name.hidden { display: none; }
+        .member-rank { display: block; font-size: 0.65rem; opacity: 0.5; margin-bottom: 2px; }
+
+        /* ── TOP 3 ── */
+        .podium {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+        .podium-card {
+            border-radius: 8px;
+            padding: 18px 12px;
+            text-align: center;
+            border: 2px solid var(--border);
+            transition: all 0.25s;
+        }
+        .podium-card:nth-child(1) { border-color: #FFD700; background: rgba(255,215,0,0.08); }
+        .podium-card:nth-child(2) { border-color: #C0C0C0; background: rgba(192,192,192,0.06); }
+        .podium-card:nth-child(3) { border-color: #cd7f32; background: rgba(205,127,50,0.06); }
+        .podium-card:hover { transform: translateY(-4px); }
+        .podium-medal { font-size: 2rem; display: block; margin-bottom: 6px; }
+        .podium-name { font-family: 'Cinzel', serif; font-size: 0.95rem; font-weight: 700; }
+        .podium-pts { font-size: 0.75rem; opacity: 0.6; margin-top: 4px; }
+
+        /* ── CONTACT ── */
+        .contact-entry {
+            background: rgba(212,160,23,0.06);
+            border-radius: 5px;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all 0.25s ease;
+        }
+        .contact-entry a { display: block; padding: 13px 10px; color: inherit; text-decoration: none; }
+        .contact-entry:hover { border-color: var(--gold-light); background: rgba(212,160,23,0.15); transform: translateY(-3px); }
+
+        /* ── BUTTONS ── */
+        .buttons-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 10px; }
+        .discord-btn {
+            padding: 13px 28px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+        .btn-primary { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #1a0f0a; }
+        .btn-secondary { background: #5865F2; color: #fff; }
+        .discord-btn:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
+
+        /* ── THEME / SCROLL ── */
+        #theme-toggle {
+            position: fixed; bottom: 24px; right: 24px;
+            background: linear-gradient(135deg, var(--gold), var(--gold-light));
+            border: none; width: 52px; height: 52px;
+            border-radius: 50%; cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.5);
+            z-index: 2000; font-size: 1.3rem; transition: transform 0.2s;
+        }
+        #theme-toggle:hover { transform: scale(1.1); }
+        #scrollTop {
+            position: fixed; bottom: 86px; right: 24px;
+            background: rgba(212,160,23,0.15);
+            border: 1px solid var(--border);
+            width: 44px; height: 44px; border-radius: 50%;
+            cursor: pointer; z-index: 2000; font-size: 1.1rem;
+            display: none; align-items: center; justify-content: center;
+            transition: 0.3s; color: var(--text-color);
+        }
+        #scrollTop.visible { display: flex; }
+        #scrollTop:hover { background: var(--gold); color: #1a0f0a; }
+
+        /* ── PARTICLES ── */
+        .particle {
+            position: fixed; bottom: -10px;
+            width: 3px; height: 3px; border-radius: 50%;
+            pointer-events: none; z-index: -1;
+            animation: particles linear infinite;
+        }
+        @keyframes particles { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+
+        footer {
+            text-align: center; padding: 40px 20px;
+            font-size: 0.78rem; opacity: 0.45;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            .card-foe { padding: 22px 16px; }
+            nav a { margin: 0 8px; font-size: 0.65rem; }
+            .stats-bar { gap: 20px; }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+<button id="theme-toggle" onclick="toggleTheme()" title="Changer de mode">🌓</button>
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Retour en haut">▲</button>
+
+<header>
+    <div class="header-content" data-aos="zoom-out" data-aos-duration="1800">
+        <span class="maple-leaf">🍁</span>
+        <h1>Les Fondateurs</h1>
+        <p class="subtitle">"Fondateurs d'un empire, gardiens d'une légende"</p>
+    </div>
+</header>
+
+<div class="stats-bar" data-aos="fade-down">
+    <div class="stat-item">
+        <span class="stat-value">👑 #1</span>
+        <span class="stat-label">Rang FR17</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-value">45</span>
+        <span class="stat-label">Membres</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-value">52 773</span>
+        <span class="stat-label">Prestige</span>
+    </div>
+    <div class="stat-item">
+        <span class="stat-value">92.87</span>
+        <span class="stat-label">Activité</span>
+    </div>
+</div>
+
+<nav>
+    <a href="#accueil">Accueil</a>
+    <a href="#loi">Règles</a>
+    <a href="#membres">Membres</a>
+    <a href="#recrutement">Recrutement</a>
+    <a href="#discord">Contact</a>
+</nav>
+
+<div class="container">
+
+    <section id="accueil" class="card-foe" data-aos="fade-up">
+        <h2 class="section-title-foe">🍁 Bienvenue chez Les Fondateurs <span class="rank-badge">FR17 #1</span></h2>
+        <p>Portail officiel de la guilde <strong style="color:var(--gold-light);">🍁 Les Fondateurs 🍁</strong> sur le monde <strong>FR17</strong>.</p>
+        <p>Guilde de référence sur FR17, nous incarnons l'excellence, la solidarité et la rigueur. Notre activité record et notre prestige au sommet témoignent de l'engagement de chacun de nos membres.</p>
+        <div class="highlight-box" style="text-align:center; margin-top:20px;">
+            <p style="margin:0; font-size:1.05rem; color:var(--gold-light);">👑 <strong>Ligue Diamant — 1000 PL</strong></p>
+            <p style="margin:6px 0 0; opacity:0.7; font-size:0.9rem;">🥇 339 &nbsp;|&nbsp; 🥈 117 &nbsp;|&nbsp; 🥉 25 &nbsp; victoires en championnat d'expédition</p>
+        </div>
+    </section>
+
+    <section id="loi" class="card-foe" data-aos="fade-up">
+        <h2 class="section-title-foe">📜 Règles de la Guilde</h2>
+        <div class="highlight-box">
+            <ul>
+                <li>⚔️ <strong>Combats :</strong> Participation active aux CBG requise.</li>
+                <li>🌌 <strong>IQ :</strong> Contributions régulières aux bâtiments de guilde.</li>
+                <li>🧭 <strong>EG :</strong> Exploration de la carte chaque semaine.</li>
+                <li>🤝 <strong>Entraide :</strong> Polissage et motivation quotidiens entre membres.</li>
+                <li style="color:#e67e22; margin-top:8px;">🚫 Toute tricherie ou comportement toxique entraîne une exclusion immédiate.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="membres" class="card-foe" data-aos="fade-up">
+        <h2 class="section-title-foe">👥 Les 45 Fondateurs</h2>
+
+        <div class="podium" data-aos="fade-up">
+            <div class="podium-card">
+                <span class="podium-medal">🥇</span>
+                <a href="https://foe.scoredb.io/FR17/Player/9831153" target="_blank" style="color:inherit; text-decoration:none;">
+                    <div class="podium-name">-Koda-</div>
+                    <div class="podium-pts">5 065 383 636 pts</div>
+                </a>
+            </div>
+            <div class="podium-card">
+                <span class="podium-medal">🥈</span>
+                <a href="https://foe.scoredb.io/FR17/Player/10147132" target="_blank" style="color:inherit; text-decoration:none;">
+                    <div class="podium-name">Christobal le Chacal</div>
+                    <div class="podium-pts">4 578 155 898 pts</div>
+                </a>
+            </div>
+            <div class="podium-card">
+                <span class="podium-medal">🥉</span>
+                <a href="https://foe.scoredb.io/FR17/Player/9810069" target="_blank" style="color:inherit; text-decoration:none;">
+                    <div class="podium-name">Jekalilo</div>
+                    <div class="podium-pts">4 154 627 173 pts</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="memberSearch" placeholder="Rechercher un membre..." oninput="filterMembers()">
+        </div>
+        <p id="memberCount">45 membres affichés</p>
+
+        <div class="members-grid" id="membersGrid">
+            <div class="member-name" data-name="-Koda-"><a href="https://foe.scoredb.io/FR17/Player/9831153" target="_blank"><span class="member-rank">#1</span>-Koda-</a></div>
+            <div class="member-name" data-name="Christobal le Chacal"><a href="https://foe.scoredb.io/FR17/Player/10147132" target="_blank"><span class="member-rank">#2</span>Christobal le Chacal</a></div>
+            <div class="member-name" data-name="Jekalilo"><a href="https://foe.scoredb.io/FR17/Player/9810069" target="_blank"><span class="member-rank">#3</span>Jekalilo</a></div>
+            <div class="member-name" data-name="Penthésilée"><a href="https://foe.scoredb.io/FR17/Player/362276" target="_blank"><span class="member-rank">#4</span>Penthésilée</a></div>
+            <div class="member-name" data-name="mezziane.75"><a href="https://foe.scoredb.io/FR17/Player/850477250" target="_blank"><span class="member-rank">#5</span>mezziane.75</a></div>
+            <div class="member-name" data-name="Teto.18"><a href="https://foe.scoredb.io/FR17/Player/7060406" target="_blank"><span class="member-rank">#6</span>Teto.18</a></div>
+            <div class="member-name" data-name="Steven de la ruee"><a href="https://foe.scoredb.io/FR17/Player/3429908" target="_blank"><span class="member-rank">#7</span>Steven de la ruee</a></div>
+            <div class="member-name" data-name="Spiw"><a href="https://foe.scoredb.io/FR17/Player/849174263" target="_blank"><span class="member-rank">#8</span>Spiw</a></div>
+            <div class="member-name" data-name="Sir Tobiii"><a href="https://foe.scoredb.io/FR17/Player/851964524" target="_blank"><span class="member-rank">#9</span>Sir Tobiii</a></div>
+            <div class="member-name" data-name="capitainecoignet"><a href="https://foe.scoredb.io/FR17/Player/10995143" target="_blank"><span class="member-rank">#10</span>capitainecoignet</a></div>
+            <div class="member-name" data-name="Achaïos 426 le Vertueux"><a href="https://foe.scoredb.io/FR17/Player/7998461" target="_blank"><span class="member-rank">#11</span>Achaïos 426 le Vertueux</a></div>
+            <div class="member-name" data-name="JBurut33"><a href="https://foe.scoredb.io/FR17/Player/849109284" target="_blank"><span class="member-rank">#12</span>JBurut33</a></div>
+            <div class="member-name" data-name="crown03"><a href="https://foe.scoredb.io/FR17/Player/850937302" target="_blank"><span class="member-rank">#13</span>crown03</a></div>
+            <div class="member-name" data-name="Loloche54"><a href="https://foe.scoredb.io/FR17/Player/11058091" target="_blank"><span class="member-rank">#14</span>Loloche54</a></div>
+            <div class="member-name" data-name="legolas fight"><a href="https://foe.scoredb.io/FR17/Player/851711323" target="_blank"><span class="member-rank">#15</span>legolas fight</a></div>
+            <div class="member-name" data-name="arkel16"><a href="https://foe.scoredb.io/FR17/Player/9466711" target="_blank"><span class="member-rank">#16</span>arkel16</a></div>
+            <div class="member-name" data-name="jeanderosas"><a href="https://foe.scoredb.io/FR17/Player/10895407" target="_blank"><span class="member-rank">#17</span>jeanderosas</a></div>
+            <div class="member-name" data-name="chauve276"><a href="https://foe.scoredb.io/FR17/Player/7548265" target="_blank"><span class="member-rank">#18</span>chauve276</a></div>
+            <div class="member-name" data-name="Spucky"><a href="https://foe.scoredb.io/FR17/Player/6470182" target="_blank"><span class="member-rank">#19</span>Spucky</a></div>
+            <div class="member-name" data-name="Vistern"><a href="https://foe.scoredb.io/FR17/Player/852146813" target="_blank"><span class="member-rank">#20</span>Vistern</a></div>
+            <div class="member-name" data-name="Jasperyne"><a href="https://foe.scoredb.io/FR17/Player/5672155" target="_blank"><span class="member-rank">#21</span>Jasperyne</a></div>
+            <div class="member-name" data-name="Vespa Mamba"><a href="https://foe.scoredb.io/FR17/Player/4393861" target="_blank"><span class="member-rank">#22</span>Vespa Mamba</a></div>
+            <div class="member-name" data-name="freretom"><a href="https://foe.scoredb.io/FR17/Player/852265275" target="_blank"><span class="member-rank">#23</span>freretom</a></div>
+            <div class="member-name" data-name="Savat O pié"><a href="https://foe.scoredb.io/FR17/Player/849633680" target="_blank"><span class="member-rank">#24</span>Savat O pié</a></div>
+            <div class="member-name" data-name="groseille21055"><a href="https://foe.scoredb.io/FR17/Player/851094885" target="_blank"><span class="member-rank">#25</span>groseille21055</a></div>
+            <div class="member-name" data-name="Capitaine flemme"><a href="https://foe.scoredb.io/FR17/Player/10726698" target="_blank"><span class="member-rank">#26</span>Capitaine flemme</a></div>
+            <div class="member-name" data-name="WhiteWolf"><a href="https://foe.scoredb.io/FR17/Player/2820242" target="_blank"><span class="member-rank">#27</span>WhiteWolf</a></div>
+            <div class="member-name" data-name="Diviciacos"><a href="https://foe.scoredb.io/FR17/Player/5670334" target="_blank"><span class="member-rank">#28</span>Diviciacos</a></div>
+            <div class="member-name" data-name="Allanimal"><a href="https://foe.scoredb.io/FR17/Player/852300523" target="_blank"><span class="member-rank">#29</span>Allanimal</a></div>
+            <div class="member-name" data-name="Leelou2025"><a href="https://foe.scoredb.io/FR17/Player/852396473" target="_blank"><span class="member-rank">#30</span>Leelou2025</a></div>
+            <div class="member-name" data-name="FredBal"><a href="https://foe.scoredb.io/FR17/Player/851092807" target="_blank"><span class="member-rank">#31</span>FredBal</a></div>
+            <div class="member-name" data-name="DarkSpi"><a href="https://foe.scoredb.io/FR17/Player/10221359" target="_blank"><span class="member-rank">#32</span>DarkSpi</a></div>
+            <div class="member-name" data-name="Galère 788 le Pacifiste"><a href="https://foe.scoredb.io/FR17/Player/852336294" target="_blank"><span class="member-rank">#33</span>Galère 788 le Pacifiste</a></div>
+            <div class="member-name" data-name="voghel"><a href="https://foe.scoredb.io/FR17/Player/4801173" target="_blank"><span class="member-rank">#34</span>voghel</a></div>
+            <div class="member-name" data-name="S P E C T R E"><a href="https://foe.scoredb.io/FR17/Player/850192469" target="_blank"><span class="member-rank">#35</span>S P E C T R E</a></div>
+            <div class="member-name" data-name="CascaBeatle"><a href="https://foe.scoredb.io/FR17/Player/848985727" target="_blank"><span class="member-rank">#36</span>CascaBeatle</a></div>
+            <div class="member-name" data-name="Loxcik"><a href="https://foe.scoredb.io/FR17/Player/10932536" target="_blank"><span class="member-rank">#37</span>Loxcik</a></div>
+            <div class="member-name" data-name="Just be DOM"><a href="https://foe.scoredb.io/FR17/Player/6956412" target="_blank"><span class="member-rank">#38</span>Just be DOM</a></div>
+            <div class="member-name" data-name="dadacool02"><a href="https://foe.scoredb.io/FR17/Player/850720576" target="_blank"><span class="member-rank">#39</span>dadacool02</a></div>
+            <div class="member-name" data-name="kikifs"><a href="https://foe.scoredb.io/FR17/Player/1425394" target="_blank"><span class="member-rank">#40</span>kikifs</a></div>
+            <div class="member-name" data-name="Mat24L"><a href="https://foe.scoredb.io/FR17/Player/852341304" target="_blank"><span class="member-rank">#41</span>Mat24L</a></div>
+            <div class="member-name" data-name="-Elendil-"><a href="https://foe.scoredb.io/FR17/Player/852052261" target="_blank"><span class="member-rank">#42</span>-Elendil-</a></div>
+            <div class="member-name" data-name="titiTheFirstWithoutMoney"><a href="https://foe.scoredb.io/FR17/Player/5851332" target="_blank"><span class="member-rank">#43</span>titiTheFirstWithoutMoney</a></div>
+            <div class="member-name" data-name="TiKréol"><a href="https://foe.scoredb.io/FR17/Player/849880192" target="_blank"><span class="member-rank">#44</span>TiKréol</a></div>
+            <div class="member-name" data-name="Ferdinand 1376 le Fourbe"><a href="https://foe.scoredb.io/FR17/Player/9208209" target="_blank"><span class="member-rank">#45</span>Ferdinand 1376 le Fourbe</a></div>
+        </div>
+    </section>
+
+    <section id="recrutement" class="card-foe" data-aos="fade-left">
+        <h2 class="section-title-foe">📩 Recrutement</h2>
+        <p style="opacity:0.75; margin-bottom:20px;">Vous souhaitez rejoindre la meilleure guilde de FR17 ? Contactez nos responsables en jeu :</p>
+        <div class="members-grid">
+            <div class="contact-entry"><a href="https://foe.scoredb.io/FR17/Player/9831153" target="_blank">👑 -Koda-</a></div>
+            <div class="contact-entry"><a href="https://foe.scoredb.io/FR17/Player/362276" target="_blank">⭐ Penthésilée</a></div>
+            <div class="contact-entry"><a href="https://foe.scoredb.io/FR17/Player/7060406" target="_blank">⭐ Teto.18</a></div>
+            <div class="contact-entry"><a href="https://foe.scoredb.io/FR17/Player/849174263" target="_blank">⭐ Spiw</a></div>
+        </div>
+    </section>
+
+    <section class="card-foe" style="text-align:center; border-left:none; border-top:3px solid var(--gold);" data-aos="fade-up">
+        <h2 class="section-title-foe" style="justify-content:center;">✨ Créateur du Portail</h2>
+        <p><strong>CoinCoinFoudroyé alias Mapo</strong></p>
+        <p style="font-style:italic; opacity:0.6;">"Ce portail a été forgé pour la gloire des Fondateurs."</p>
+    </section>
+
+    <section id="discord" class="card-foe" style="text-align:center;" data-aos="zoom-in">
+        <h2 class="section-title-foe" style="justify-content:center;">🎮 Contact & Communications</h2>
+        <p style="opacity:0.7;">Rejoignez le Discord officiel de Forge of Empires pour rester connecté !</p>
+        <div class="buttons-row">
+            <a href="https://discord.gg/dYEutVkkYc" target="_blank" class="discord-btn btn-secondary">🎮 Discord Officiel FOE</a>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <p>🍁 2026 Les Fondateurs — Forge of Empires &nbsp;|&nbsp; Monde FR17 &nbsp;|&nbsp; Rang #1 &nbsp;|&nbsp; Prestige 52 773</p>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 900, once: false, offset: 60 });
+
+    function toggleTheme() {
+        document.body.classList.toggle('light-mode');
+        localStorage.setItem('theme-fondateurs', document.body.classList.contains('light-mode') ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('theme-fondateurs') === 'light') {
+        document.body.classList.add('light-mode');
+    }
+
+    const scrollBtn = document.getElementById('scrollTop');
+    window.addEventListener('scroll', () => {
+        scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+
+    function filterMembers() {
+        const q = document.getElementById('memberSearch').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('#membersGrid .member-name');
+        let visible = 0;
+        cards.forEach(card => {
+            const name = card.dataset.name.toLowerCase();
+            const show = !q || name.includes(q);
+            card.classList.toggle('hidden', !show);
+            if (show) visible++;
+        });
+        document.getElementById('memberCount').textContent = visible + ' membre' + (visible > 1 ? 's' : '') + ' affiché' + (visible > 1 ? 's' : '');
+    }
+
+    // Particles (feuilles d'érable)
+    const colors = ['#d4a017', '#c0392b', '#e67e22'];
+    function createParticle() {
+        const p = document.createElement('div');
+        p.classList.add('particle');
+        p.style.left = Math.random() * 100 + 'vw';
+        p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.width = p.style.height = (Math.random() * 3 + 2) + 'px';
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 7000);
+    }
+    setInterval(createParticle, 250);
+</script>
+</body>
+</html>
